@@ -91,10 +91,10 @@ var PAIRS = [
     ['درع', 'shield'], ['حماية', 'shield'], ['كتم الجلسة', 'sessionmute'],
     ['محادثة', 'fakechat'], ['فك الحظر', 'unban'],
     ['تطبيقات', 'apkmody'], ['استخرج', 'unzip'], ['تحويل عرض', 'pptxpdf'],
-    ['بوت فرعي', 'serbot'], ['ربط تلقائي', 'autoconnect'], ['صفحة الربط', 'pairpage'],
     ['سكريبت', 'script'], ['عقد كراء', 'rentcontract'], ['اصلاح المفاتيح', 'fixkeys'],
     ['فحص القناة', 'checkchannel'], ['قناة صوتية', 'avchannel'], ['منشور قناة', 'avpost'],
-    ['مايك', 'promic'], ['تفاعل', 'react']
+    ['مايك', 'promic'], ['تفاعل', 'react'],
+    ['فيديو_ذكاء', 'aivideo'], ['ايفيديو', 'aivideo'], ['فيديو', 't2v']
 ]
 
 var EXPLAIN = {
@@ -120,6 +120,21 @@ for (var i = 0; i < PAIRS.length; i++) {
 }
 
 var PREFIXES = ['.', '!', '/', '#']
+
+// أي ملف جديد يقدر يسجل أمر عربي: global.arabicAliases = { ...(global.arabicAliases||{}), 'اسم_عربي': 'english' }
+function extraAliases() {
+    var out = {}
+    var reg = global.arabicAliases || {}
+    for (var k in reg) out[k] = reg[k]
+    return out
+}
+function lookup(word) {
+    var w = normalize(word.replace(/ /g, '_'))
+    if (MAP[w]) return MAP[w]
+    var ex = extraAliases()
+    for (var k in ex) if (normalize(k.replace(/ /g, '_')) === w) return ex[k]
+    return null
+}
 
 function settings() {
     if (!global.db) global.db = { data: { settings: {} } }
@@ -169,7 +184,7 @@ function rewrite(m) {
             return
         }
         if (!/[؀-ۿ]/.test(word)) return
-        var target = MAP[normalize(word.replace(/ /g, '_'))] || MAP[normalize(word)]
+        var target = lookup(word) || MAP[normalize(word)]
         if (!target) return
         if (target === 'arabicmode') { m.text = prefix + 'arabicmode list'; return }
         if (args === 'شرح' || args === '?' || args === 'مساعدة') {
@@ -251,6 +266,26 @@ let handler = async (m, { conn, text, isOwner }) => {
             var gi = SEC_OF[PAIRS[j][1]] === undefined ? SECTIONS.length : SEC_OF[PAIRS[j][1]]
             total++
             groups[gi].push(total + '. *.' + PAIRS[j][0].replace(/ /g, '_') + '* → `.' + PAIRS[j][1] + '`')
+        }
+        var known = {}
+        for (var q = 0; q < PAIRS.length; q++) known[normalize(PAIRS[q][0].replace(/ /g, '_'))] = 1
+        var more = []
+        var ex = extraAliases()
+        for (var ek in ex) { if (!known[normalize(ek)]) { known[normalize(ek)] = 1; more.push([ek, ex[ek]]) } }
+        try {
+            var plugs = global.plugins || {}
+            for (var pk in plugs) {
+                var cmd = plugs[pk] && plugs[pk].command
+                var arr = Array.isArray(cmd) ? cmd : []
+                for (var ci = 0; ci < arr.length; ci++) {
+                    var c = String(arr[ci])
+                    if (/[؀-ۿ]/.test(c) && !known[normalize(c)]) { known[normalize(c)] = 1; more.push([c, c]) }
+                }
+            }
+        } catch (e) { }
+        for (var mi = 0; mi < more.length; mi++) {
+            total++
+            groups[SECTIONS.length].push(total + '. *.' + String(more[mi][0]).replace(/ /g, '_') + '*' + (more[mi][1] !== more[mi][0] ? ' → `.' + more[mi][1] + '`' : ''))
         }
         var lines = [
             '*دليل الأوامر العربية — المطور Aymane* (' + total + ')',
