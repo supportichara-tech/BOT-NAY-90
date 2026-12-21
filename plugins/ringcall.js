@@ -1,5 +1,5 @@
 // plugins/ringcall.js — Private-only timed ring & hangup alarm
-// ES2020 only. Usage in PM: .صوني 08:30 | .صوني 5m | .صوني ايقاف
+// ES2020 only. Usage in PM: .رنين 08:30 | .رنين 5m | .رنين ايقاف
 
 var timers = global.__ringCallTimers || (global.__ringCallTimers = {})
 
@@ -110,6 +110,6 @@ let handler = async (m, { text, conn }) => {
 
 handler.help = ['ringcall']
 handler.tags = ['tools']
-handler.command = ['ringcall', 'صوني']
+handler.command = ['ringcall', 'رنين']
 
 export default handler

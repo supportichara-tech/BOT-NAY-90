@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { watchFile, unwatchFile } from 'fs';
 import chalk from 'chalk';
 import { fileURLToPath } from 'url';
@@ -8,10 +9,12 @@ global.ButtonV2 = ButtonV2;
 global.Carousel = Carousel;
 global.AIRich = AIRich;
 
-global.pairingNumber = 212658779326;
+global.pairingNumber = 212604896110;
 global.owner = [
   ['48856008007753', 'aymanedahiri90.k', true],
-  ['212658779326', 'aymane dahiri', true]
+  ['212658779326', 'aymane dahiri', true],
+  ['212604896110', 'aymane bot', true],
+  ['212698981459', 'aymane bot 2', true]
 ];
 
 

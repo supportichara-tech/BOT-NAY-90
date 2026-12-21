@@ -309,7 +309,7 @@ export async function participantsUpdate({ id, participants, action, simulate = 
 	switch (action) {
 		case 'add':
 		case 'remove':
-			if (chat.welcome) {
+			if (chat.welcome !== false) {
 				for (let user of participants) {
 					user = this.getJid(user?.phoneNumber || user.id);
 					const tamnel = await this.profilePictureUrl(user, 'image', 'buffer');
@@ -333,7 +333,7 @@ export async function participantsUpdate({ id, participants, action, simulate = 
 					.replace('@user', '@' + user.split('@')[0])
 					.replace('@subject', this.getName(id))
 					.replace('@desc', groupMetadata.desc || '');
-				if (chat.detect) this.sendMessage(id, { text, mentions: this.parseMention(text) });
+				if (chat.detect !== false) this.sendMessage(id, { text, mentions: this.parseMention(text) });
 			}
 			break;
 	}
@@ -346,9 +346,9 @@ export async function groupsUpdate(groupsUpdate) {
 	for (const groupUpdate of groupsUpdate) {
 		const id = groupUpdate.id;
 		if (!id) continue;
-		let chats = global.db.data.chats[id],
+		let chats = global.db.data.chats[id] || {},
 			text = '';
-		if (!chats?.detect) continue;
+		if (chats.detect === false) continue;
 		if (groupUpdate.desc) text = (chats.sDesc || this.sDesc || conn.sDesc || '```Description has been changed to```\n@desc').replace('@desc', groupUpdate.desc);
 		if (groupUpdate.subject) text = (chats.sSubject || this.sSubject || conn.sSubject || '```Subject has been changed to```\n@subject').replace('@subject', groupUpdate.subject);
 		if (groupUpdate.icon) text = (chats.sIcon || this.sIcon || conn.sIcon || '```Icon has been changed to```').replace('@icon', groupUpdate.icon);
