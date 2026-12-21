@@ -8,7 +8,7 @@ global.ButtonV2 = ButtonV2;
 global.Carousel = Carousel;
 global.AIRich = AIRich;
 
-global.pairingNumber = 212658779326;
+global.pairingNumber = process.env.PAIRING_NUMBER || 212658779326;
 global.owner = [
   ['48856008007753', 'aymanedahiri90.k', true],
   ['212658779326', 'aymane dahiri', true]
