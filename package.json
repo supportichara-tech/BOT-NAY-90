@@ -33,6 +33,7 @@
   "license": "ISC",
   "dependencies": {
     "@cacheable/node-cache": "^3.1.1",
+    "@img/sharp-wasm32": "^0.35.6",
     "awesome-phonenumber": "^2.68.0",
     "axios": "^1.6.0",
     "baileys": "7.0.0-rc14",
@@ -50,7 +51,7 @@
     "node-fetch": "*",
     "node-webpmux": "^3.2.1",
     "qrcode": "^1.5.4",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "syntax-error": "^1.4.0",
     "yt-search": "*"
   },
