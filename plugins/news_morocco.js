@@ -510,6 +510,30 @@ async function generateAudioForDuration(dir, slides, durationSec) {
         return { wavPath: finalWav, mode: usedLabel }
     }
 
+    // احتياطي مجاني بلا مفتاح: Google Translate TTS (عربي فصيح)
+    try {
+        const small = splitTextForTts(script, 170).slice(0, 14)
+        const mp3s = []
+        for (let i = 0; i < small.length; i++) {
+            const url = 'https://translate.google.com/translate_tts?ie=UTF8&client=tw-ob&tl=ar&q=' + encodeURIComponent(small[i])
+            const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' } })
+            if (!r.ok) throw new Error('tts http ' + r.status)
+            const f = path.join(dir, `gt_${i}.mp3`)
+            await fs.writeFile(f, Buffer.from(await r.arrayBuffer()))
+            mp3s.push(f)
+        }
+        if (mp3s.length) {
+            const list = path.join(dir, 'gt_list.txt')
+            await fs.writeFile(list, mp3s.map(f => `file '${f}'`).join('\n'))
+            const joined = path.join(dir, 'gt_all.mp3')
+            await run('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', joined], { timeout: 120000 })
+            await run('ffmpeg', ['-y', '-v', 'error', '-stream_loop', '-1', '-i', joined, '-t', String(durationSec), '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '44100', '-ac', '1', finalWav], { timeout: 120000 })
+            return { wavPath: finalWav, mode: 'Google TTS (احتياطي)' }
+        }
+    } catch (e) {
+        console.error('[news] fallback tts failed:', e?.message || e)
+    }
+
     const localAudio = await findLocalAudio()
     if (localAudio) {
         await run('ffmpeg', ['-y', '-v', 'error', '-stream_loop', '-1', '-i', localAudio, '-t', String(durationSec), '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '44100', '-ac', '1', finalWav], { timeout: 120000 })

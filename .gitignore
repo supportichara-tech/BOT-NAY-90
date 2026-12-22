@@ -7,3 +7,7 @@ push.sh
 data/database.db*
 serbot/*
 !serbot/.gitkeep
+
+.env
+media/cache/
+media/news_history.json
