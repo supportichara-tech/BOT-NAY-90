@@ -145,10 +145,8 @@ async function listVoices(conn, m) {
     if (!sent) await m.reply('❌ ما قدرتش نجيب الأصوات دابا. عاود من بعد.')
 }
 
-let handler = async (m, { conn, text, command }) => {
+let handler = async (m, { conn, text }) => {
     let t = String(text || '').trim().replace(/^عليا\s*/, '')
-    // .هضر / .تكلم / .talk بلا شي: كتبدا المحادثة مباشرة بآخر صوت مختار
-    if (!t && /^(هضر|تكلم|talk)$/i.test(String(command || ''))) t = String((global.db?.data?.users?.[m.sender]?.callVoice ?? 0) + 1)
     const key = `${m.chat}|${m.sender}`
     if (/^(وقف|ايقاف|stop)$/i.test(t)) {
         sessions.delete(key)
@@ -225,7 +223,7 @@ handler.before = async function (m, { conn }) {
 
 handler.help = ['soni']
 handler.tags = ['tools']
-handler.command = ['soni', 'صوني', 'صوني_عليا', 'callvoice', 'هضر', 'تكلم', 'talk']
+handler.command = ['soni', 'صوني', 'صوني_عليا', 'callvoice']
 handler.limit = false
 
 export default handler

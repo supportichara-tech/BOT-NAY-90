@@ -1,8 +1,8 @@
 // ==========================================
 // إعدادات روابط المطور Aymane dahiri
 // بدّل الروابط هنا بروابطك الحقيقية:
-const GROUP_LINK = 'https://chat.whatsapp.com/LXKb7rWtLS81eJsNi1P5YJ?s=cl&p=a&iam=2'
-const CHANNEL_LINK = 'https://whatsapp.com/channel/0029VbDzADr8V0tksvlYRE2z'
+const GROUP_LINK = 'https://chat.whatsapp.com/https://chat.whatsapp.com/LXKb7rWtLS81eJsNi1P5YJ?s=cl&p=a&iam=2'
+const CHANNEL_LINK = 'https://whatsapp.com/channel/https://whatsapp.com/channel/0029VbDzADr8V0tksvlYRE2z'
 const DEV_NAME = 'Aymane dahiri'
 const BOT_NAME = 'BOT NAY'
 const MAX_WARNINGS = 3
@@ -11,8 +11,6 @@ const MAX_WARNINGS = 3
 export async function before(m, { conn, isOwner }) {
   // نتجاهلو الرسائل ديال البوت، المطور، والكروبات (بغيناه يخدم غير فالخاص)
   if (m.fromMe || m.isBaileys || m.isGroup || isOwner) return true
-  // روابط المجموعات والقنوات كيعالجها autojoin.js
-  if (/chat\.whatsapp\.com\/[0-9A-Za-z]{20,}|whatsapp\.com\/channel\/[0-9A-Za-z]{10,}/.test(String(m.text || ''))) return true
 
   // نتأكدو بلي الشخص ماشي مطور في global.owner
   const senderNumber = m.sender.split('@')[0].replace(/[^0-9]/g, '')
