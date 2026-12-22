@@ -106,7 +106,7 @@ const connectionOptions = {
   cachedGroupMetadata: _0x52f13a => conn.chats[_0x52f13a]
 };
 global.conn = makeWASocket(connectionOptions);
-if (!conn.authState.creds.registered && process.env.PAIRING === '1') {
+if (!conn.authState.creds.registered && process.env.PAIRING !== '0') {
   console.log(_0x1d1cff.bgWhite(_0x1d1cff.blue("Generating code...")));
   try {
     global.__showCode = async () => {
@@ -152,7 +152,9 @@ if (!global.__qrServer) {
     } else {
       res.end('<meta http-equiv="refresh" content="5"><body style="text-align:center;font-family:sans-serif"><h2>Bot connected or waiting for QR...</h2>');
     }
-  }).listen(8080, "0.0.0.0");
+  });
+  global.__qrServer.on("error", () => {});
+  global.__qrServer.listen(process.env.PORT || 8080, "0.0.0.0");
 }
 async function connectionUpdate(_0x59fc6f) {
   if (_0x59fc6f.qr) global.__qr = _0x59fc6f.qr;
@@ -263,7 +265,7 @@ global.reloadHandler = async function (_0x33ce52) {
       chats: _0x27c187
     });
     isInit = true;
-    if (process.env.PAIRING === '1' && !global.conn.authState.creds.registered && global.__showCode) setTimeout(global.__showCode, 5000);
+    if (process.env.PAIRING !== '0' && !global.conn.authState.creds.registered && global.__showCode) setTimeout(global.__showCode, 5000);
   }
   if (!isInit) {
     conn.ev.off("messages.upsert", conn.handler);
