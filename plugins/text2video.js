@@ -64,7 +64,7 @@ async function createVideo(imagePath, audioPath) {
       ])
       .save(outputPath)
       .on('end', () => resolve(outputPath))
-      .on('error', reject)
+      .on('err', reject)
   })
 }
 
